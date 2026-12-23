@@ -920,7 +920,7 @@ ur_result_t ur_context_handle_t_::getAvailableCommandList(
 
   // If there are no available command lists nor signalled command lists,
   // then we must create another command list.
-  UR_CALL(Queue->createCommandList(UseCopyEngine, CommandList));
+  UR_CALL(Queue->createCommandList(UseCopyEngine, CommandList, ForcedCmdQueue));
   CommandList->second.ZeFenceInUse = true;
   return UR_RESULT_SUCCESS;
 }
